@@ -37,6 +37,7 @@
       unsafe: "The server asked for weaker password protection than Steelshell allows, so your password was not used.",
       framedTitle: "Open this page on its own",
       framedBody: "For your safety, sign-in approval does not work inside another page. Open steelshell.dev/link directly.",
+      signInToDeny: "Sign in to deny this request.",
     },
     ru: {
       title: "Вход в Steelshell",
@@ -73,6 +74,7 @@
       unsafe: "Сервер запросил более слабую защиту пароля, чем допускает Steelshell, поэтому пароль не использован.",
       framedTitle: "Откройте страницу отдельно",
       framedBody: "Ради безопасности подтверждение входа не работает внутри другой страницы. Откройте steelshell.dev/link напрямую.",
+      signInToDeny: "Войдите, чтобы отклонить запрос.",
     },
   };
 
@@ -82,7 +84,9 @@
   document.title = t.title;
 
   const api = document.querySelector('meta[name="steelshell-api"]').content;
-  const asked = new URLSearchParams(location.search).get("code");
+  const params = new URLSearchParams(location.search);
+  const asked = params.get("code");
+  const queryTicket = params.get("ticket");
   const userCode = (asked || decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "")).toUpperCase();
   const view = document.getElementById("view");
   document.getElementById("footer").textContent = t.footer;
@@ -217,12 +221,22 @@
     result(false, t.goneTitle, t.goneBody);
   }
 
-  async function deny() {
+  async function deny(ticket, rememberedEmail) {
+    const activeTicket = typeof ticket === "string" && ticket ? ticket : queryTicket;
     try {
-      await call("POST", `/v1/link/${encodeURIComponent(userCode)}/deny`);
+      await call(
+        "POST",
+        `/v1/link/${encodeURIComponent(userCode)}/deny`,
+        activeTicket ? { ticket: activeTicket } : undefined,
+      );
       result(false, t.deniedTitle, t.deniedBody);
     } catch (error) {
-      if (error.kind === "http" && error.status === 404) gone();
+      if (error && error.kind === "http" && error.status === 404) return gone();
+      if (error && error.kind === "http" && error.status === 401 && !activeTicket) {
+        return signIn(t.signInToDeny, rememberedEmail);
+      }
+      if (error && error.kind === "http" && error.status === 403) return gone();
+      signIn(errorText(error), rememberedEmail);
     }
   }
 
@@ -242,7 +256,7 @@
       deviceCard(),
       node("div", { class: "code" }, node("b", null, link.user_code), node("small", null, t.codeHint)),
       form,
-      node("button", { class: "danger-link", type: "button", on: { click: deny } }, t.notMe),
+      node("button", { class: "danger-link", type: "button", on: { click: () => deny(null, email.value.trim().toLowerCase() || rememberedEmail) } }, t.notMe),
       timerLine(),
     );
     (rememberedEmail ? password : email).focus();
@@ -302,9 +316,11 @@
         signIn(errorText(error), unlocked.user.email);
       }
     });
-    refuse.addEventListener("click", () => {
+    refuse.addEventListener("click", async () => {
       vaultKey.fill(0);
-      deny();
+      allow.disabled = true;
+      refuse.disabled = true;
+      await deny(unlocked.ticket, unlocked.user.email);
     });
     show(
       node("h1", null, t.confirmTitle),
