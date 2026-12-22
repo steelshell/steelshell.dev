@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Steelshell: SSH client with an end-to-end encrypted vault</title>
-<meta name="description" content="Steelshell is an SSH client for Windows, Android and the Linux terminal. Hosts, keys, passwords and snippets sync end to end encrypted, and AI agents can work on your servers without seeing a password.">
-<meta name="theme-color" content="#e2e5e8">
+<title>Steelshell | SSH terminal and SFTP for Windows and Android</title>
+<meta name="description" content="Open SSH sessions, browse remote files over SFTP and reuse commands. Download Steelshell for Windows, Android or the Linux terminal.">
+<meta name="theme-color" content="#171a1e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://steelshell.dev/">
 <meta property="og:title" content="Steelshell">
-<meta property="og:description" content="Every server you SSH into, on every device you own. SSH for Windows, Android and the Linux terminal with an end-to-end encrypted vault.">
+<meta property="og:description" content="SSH sessions, SFTP files and saved commands. One workspace on Windows, an Android app and a Linux CLI.">
 <meta property="og:image" content="https://steelshell.dev/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/img/icon-64.png">
@@ -32,61 +32,99 @@
       <span>Steelshell</span>
     </a>
     <nav class="top-links" aria-label="Site">
-      <a href="#download"><span class="en">Download</span><span class="ru">Скачать</span></a>
-      <a href="https://github.com/steelshell/releases/releases">GitHub</a>
+      <a class="nav-detail" href="#devices"><span class="en">Workspace</span><span class="ru">Интерфейс</span></a>
+      <a class="nav-android nav-detail" href="#android">Android</a>
+      <a href="#download"><span class="en">Downloads</span><span class="ru">Скачать</span></a>
+      <a href="https://github.com/steelshell/releases/releases" class="nav-detail">GitHub</a>
       <button class="lang" type="button" data-lang-toggle><span class="en" lang="ru">Русский</span><span class="ru" lang="en">English</span></button>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <h1>
-        <span class="en">Every server you SSH into, on every device you own</span>
-        <span class="ru">Все ваши серверы на каждом вашем устройстве</span>
-      </h1>
-      <div class="hero-text">
-        <p class="lead">
-          <span class="en">Steelshell keeps hosts, keys, passwords and snippets in one vault, encrypted on your device. Sign in on Windows, Android or in a Linux terminal and they are already there.</span>
-          <span class="ru">Steelshell хранит хосты, ключи, пароли и сниппеты в одном хранилище, которое шифруется прямо на устройстве. Войдите на Windows, Android или в терминале Linux, и всё уже на месте.</span>
-        </p>
-        <div class="actions">
-          <a class="button primary for-windows" data-download="setup" href="https://github.com/steelshell/releases/releases/download/v0.4.2/Steelshell-0.4.2-setup.exe">
-            <span class="en">Download for Windows</span><span class="ru">Скачать для Windows</span>
-          </a>
-          <a class="button primary for-android" data-download="apk" href="https://github.com/steelshell/releases/releases/download/v0.4.2/Steelshell-0.4.2-android.apk">
-            <span class="en">Download for Android</span><span class="ru">Скачать для Android</span>
-          </a>
-          <a class="button primary for-linux" href="#terminal">
-            <span class="en">Install on Linux</span><span class="ru">Установить на Linux</span>
-          </a>
-          <a class="button not-linux" href="#terminal">
-            <span class="en">Install on Linux</span><span class="ru">Установить на Linux</span>
-          </a>
-          <a class="button for-linux" href="#download">
-            <span class="en">Windows and Android</span><span class="ru">Windows и Android</span>
-          </a>
-        </div>
-        <p class="needs">
-          <span class="en">Free. Windows 10 and 11, Android 7 and newer, Debian 11 and Ubuntu 20.04 or newer.</span>
-          <span class="ru">Бесплатно. Windows 10 и 11, Android 7 и новее, Debian 11 и Ubuntu 20.04 и новее.</span>
-        </p>
+  <section class="product-intro" aria-labelledby="front-title">
+    <div class="wrap">
+      <div class="intro-copy">
+        <h1 id="front-title"><span class="en">SSH client for<br>Windows and Android</span><span class="ru">SSH-клиент для<br>Windows и Android</span></h1>
+        <p><span class="en">Connect over SSH and manage files with SFTP. On Windows, open two terminals side by side.</span><span class="ru">Подключайтесь по SSH и работайте с файлами по SFTP. На Windows можно открыть два терминала рядом.</span></p>
+        <div class="dl-row"><a class="dl-button dl-windows" data-download="setup" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-setup.exe"><span class="en">Download for Windows</span><span class="ru">Скачать для Windows</span></a>
+          <a class="dl-button dl-android" data-download="apk" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-android.apk"><span class="en">Android APK</span><span class="ru">Android APK</span></a></div>
+        <p class="intro-links"><a href="#download"><span class="en">All downloads</span><span class="ru">Все сборки</span></a><a href="#terminal">Linux CLI</a></p>
       </div>
+      <figure class="hosts-shot">
+        <img src="/assets/img/app-hosts-1280.webp" srcset="/assets/img/app-hosts-1280.webp 1280w, /assets/img/app-hosts-2560.webp 2560w" alt="" width="1280" height="800" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1260px) 90vw, 1040px" fetchpriority="high">
+        <figcaption class="visually-hidden"><span class="en">Steelshell for Windows, with the Hosts list open.</span><span class="ru">Окно Steelshell для Windows со списком хостов.</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
+  <section class="mobile-strip" id="android" aria-labelledby="android-title">
+    <div class="wrap android-layout">
+      <div class="android-copy">
+        <h2 id="android-title"><span class="en">A terminal on your phone</span><span class="ru">Терминал на телефоне</span></h2>
+        <p><span class="en">Open an SSH session on Android. Esc, Tab, Ctrl and the arrow keys stay within reach on the terminal toolbar.</span><span class="ru">Открывайте SSH-сессии на Android. Esc, Tab, Ctrl и стрелки есть на отдельной панели прямо в терминале.</span></p>
+        <p><a class="text-link" data-download="apk" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-android.apk"><span class="en">Download APK</span><span class="ru">Скачать APK</span> <span aria-hidden="true">↓</span></a></p>
+      </div>
+      <figure class="android-shot">
+        <img src="/assets/img/phone-terminal-412.webp" srcset="/assets/img/phone-terminal-412.webp 412w, /assets/img/phone-terminal-824.webp 824w" alt="" width="412" height="892" sizes="(max-width: 580px) 46vw, 206px" loading="lazy" decoding="async">
+        <figcaption class="visually-hidden"><span class="en">The Android terminal and its extra keys.</span><span class="ru">Терминал на Android и панель дополнительных клавиш.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="workspace-features" id="devices" aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title"><span class="en">Inside the Windows app</span><span class="ru">Как устроен клиент для Windows</span></h2>
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3><span class="en">Two terminals, one window</span><span class="ru">Два терминала в одном окне</span></h3>
+          <p><span class="en">Watch logs in one pane and work in another without switching tabs.</span><span class="ru">Смотрите логи в одной панели и вводите команды в другой, не переключая вкладки.</span></p>
+        </div>
+        <figure class="flow-shot"><img src="/assets/img/app-split-1280.webp" srcset="/assets/img/app-split-1280.webp 1280w, /assets/img/app-split-2560.webp 2560w" alt="" width="1280" height="800" sizes="(max-width: 780px) 92vw, 640px" loading="lazy" decoding="async"><figcaption class="visually-hidden"><span class="en">Two terminals open side by side.</span><span class="ru">Два терминала в соседних панелях.</span></figcaption></figure>
+      </div>
+      <div class="feature-row feature-reverse">
+        <div class="feature-copy">
+          <h3><span class="en">Remote files over SFTP</span><span class="ru">Файлы на сервере по SFTP</span></h3>
+          <p><span class="en">Open SFTP for a saved host to browse directories and transfer files without another app.</span><span class="ru">Откройте SFTP для сохранённого хоста, чтобы просматривать каталоги и переносить файлы без отдельной программы.</span></p>
+        </div>
+        <figure class="flow-shot"><img src="/assets/img/app-sftp-1280.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"><figcaption class="visually-hidden"><span class="en">Steelshell’s SFTP view with a list of hosts.</span><span class="ru">Раздел SFTP со списком хостов.</span></figcaption></figure>
+      </div>
+      <div class="snippet-row">
+        <div class="feature-copy">
+          <h3><span class="en">Keep commands at hand</span><span class="ru">Не набирайте команды заново</span></h3>
+          <p><span class="en">Save frequently used commands as snippets and insert them into the terminal when you need them.</span><span class="ru">Сохраните частые команды как сниппеты и вставляйте их в терминал, когда они нужны.</span></p>
+        </div>
+        <figure class="flow-shot"><img src="/assets/img/app-snippets-zoom-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><figcaption class="visually-hidden"><span class="en">Steelshell’s snippet picker.</span><span class="ru">Список сохранённых команд.</span></figcaption></figure>
+      </div>
+      <details class="quick-start">
+        <summary><span class="en">Your first SSH connection</span><span class="ru">Первое SSH-подключение</span><span class="qs-mark" aria-hidden="true"></span></summary>
+        <ol>
+          <li><span class="en">Add a host with its address, port and username.</span><span class="ru">Добавьте хост: укажите адрес, порт и имя пользователя.</span></li>
+          <li><span class="en">Choose the SSH key or password your server accepts.</span><span class="ru">Выберите подходящий для сервера SSH-ключ или пароль.</span></li>
+          <li><span class="en">Connect. Compare the host fingerprint with the one from your administrator before accepting it.</span><span class="ru">Подключитесь. Перед подтверждением сверьте отпечаток ключа хоста с тем, который дал администратор.</span></li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="sim-block" id="demo" aria-labelledby="sim-title"><div class="wrap sim-grid"><div>
+      <h2 id="sim-title"><span class="en">Try the terminal</span><span class="ru">Попробуйте терминал</span></h2>
+      <p class="sim-intro"><span class="en">Explore a simulated host list and shell. Everything runs in this page; no real server is contacted.</span><span class="ru">Откройте учебный хост и введите команду. Это симуляция в браузере: к реальному серверу подключаться не нужно.</span></p>
+    </div>
       <div class="hero-demo">
+        <noscript><p class="demo-note">The terminal simulation needs JavaScript. Downloads work without it.</p></noscript>
         <div class="screen live" data-live>
           <div class="screen-bar">
             <span class="led" aria-hidden="true"></span>
             <span>steelshell</span>
             <span class="screen-bar-right">max@steelshell.dev</span>
           </div>
-          <div class="live-body" data-live-body tabindex="0" aria-label="A working demo of the Steelshell terminal app. Use the arrow keys to pick a server and Enter to connect.">
+          <div class="live-body" data-live-body tabindex="0" aria-label="Simulated terminal; no connection is made. Use the arrow keys to pick a server and Enter to connect.">
             <div class="live-list" data-live-list role="listbox" aria-label="Hosts">
               <div class="live-group"><i class="g-red"></i>Production</div>
               <div class="live-host is-selected" role="option" aria-selected="true" data-host="0"><b>prod-api-1</b><span>deploy@10.0.4.12</span><em>AI</em></div>
               <div class="live-host" role="option" aria-selected="false" data-host="1"><b>prod-api-2</b><span>deploy@10.0.4.13</span></div>
-              <div class="live-host" role="option" aria-selected="false" data-host="2"><b>prod-db</b><span>postgres@10.0.4.20</span></div>
+              <div class="live-host" role="option" aria-selected="false" data-host="2"><b>prod-db</b><span>postgres@10.0.6.10</span></div>
               <div class="live-group"><i class="g-amber"></i>Staging</div>
               <div class="live-host" role="option" aria-selected="false" data-host="3"><b>staging-web</b><span>deploy@staging.example.dev</span><em class="read">AI</em></div>
               <div class="live-group"><i class="g-blue"></i>Homelab</div>
@@ -103,42 +141,15 @@
             <span class="live-toast" data-live-toast aria-live="polite"></span>
           </div>
         </div>
-        <p class="demo-note">
-          <span class="en">This is the terminal app, working in your browser. Pick a server and press Enter, then try <code>uptime</code>, <code>df -h</code> or <code>exit</code>.</span>
-          <span class="ru">Это терминальная версия Steelshell, она работает прямо в браузере. Выберите сервер, нажмите Enter и попробуйте <code>uptime</code>, <code>df -h</code> или <code>exit</code>.</span>
-        </p>
+        <p class="demo-note"><span class="en">Choose a sample host and press Enter. Try <code>uptime</code> or <code>df -h</code>; type <code>exit</code> to return.</span><span class="ru">Выберите пример хоста и нажмите Enter. Попробуйте <code>uptime</code> или <code>df -h</code>. Команда <code>exit</code> вернёт к списку.</span></p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="devices">
-    <div class="wrap">
-      <div class="block-head">
-        <h2><span class="en">The same hosts on Windows, Android and Linux</span><span class="ru">Одни и те же хосты на Windows, Android и Linux</span></h2>
-        <p><span class="en">Add a server on one device and it shows up on the others within seconds, with its group, color and saved key.</span><span class="ru">Добавьте сервер на одном устройстве, и через пару секунд он появится на остальных вместе с группой, цветом и сохранённым ключом.</span></p>
-      </div>
-      <div class="devices">
-        <figure class="device desk">
-          <img class="framed" src="/assets/img/app-hosts-1280.webp" srcset="/assets/img/app-hosts-1280.webp 1280w, /assets/img/app-hosts-2560.webp 2560w" sizes="(max-width: 900px) 92vw, 760px" width="1280" height="800" loading="lazy" decoding="async" alt="Steelshell on Windows listing the Homelab, Production and Staging groups">
-          <figcaption><span class="en">On Windows: tabs, split panes that type into both servers, SFTP, and snippets on Ctrl+Shift+K.</span><span class="ru">На Windows: вкладки, два терминала рядом с вводом в оба, SFTP и сниппеты по Ctrl+Shift+K.</span></figcaption>
-        </figure>
-        <figure class="device pocket">
-          <img class="handset" src="/assets/img/phone-hosts-412.webp" srcset="/assets/img/phone-hosts-412.webp 412w, /assets/img/phone-hosts-824.webp 824w" sizes="240px" width="412" height="892" loading="lazy" decoding="async" alt="Steelshell on Android with the same groups">
-          <figcaption><span class="en">On Android: the same list, and a keys bar with Esc, Tab, Ctrl and arrows.</span><span class="ru">На Android: тот же список и панель с Esc, Tab, Ctrl и стрелками.</span></figcaption>
-        </figure>
-        <figure class="device console">
-          <img class="framed dark" src="/assets/img/tui-hosts-1188.webp" srcset="/assets/img/tui-hosts-1188.webp 1188w, /assets/img/tui-hosts-2376.webp 2376w" sizes="(max-width: 900px) 92vw, 760px" width="1188" height="722" loading="lazy" decoding="async" alt="The terminal app with the same groups and a card for prod-api-1">
-          <figcaption><span class="en">In a Linux terminal: <code>steelshell</code> opens the same vault, over SSH too.</span><span class="ru">В терминале Linux: <code>steelshell</code> открывает то же хранилище, в том числе по SSH.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+    </div></section>
 
   <section class="block" id="security">
     <div class="wrap">
       <div class="block-head">
-        <h2><span class="en">The sync server stores only ciphertext</span><span class="ru">Сервер синхронизации хранит только шифротекст</span></h2>
-        <p><span class="en">Every host, key and password is encrypted on your device before it is sent. Here is one host as you see it, and as the server keeps it.</span><span class="ru">Каждый хост, ключ и пароль шифруется на устройстве до отправки. Вот один хост: каким его видите вы и каким его хранит сервер.</span></p>
+        <h2><span class="en">How vault records are stored</span><span class="ru">Как хранятся записи хранилища</span></h2>
+        <p><span class="en">Host details, keys and passwords are encrypted on your device before sync. This example distinguishes the encrypted contents from their record metadata.</span><span class="ru">Данные хостов, ключи и пароли шифруются на устройстве перед синхронизацией. В примере видно, какие поля относятся к записи, а где находится её зашифрованное содержимое.</span></p>
       </div>
       <div class="record">
         <div class="record-side">
@@ -166,19 +177,19 @@
       </div>
       <dl class="facts">
         <div>
-          <dt><span class="en">Your password stays on your device</span><span class="ru">Пароль не покидает устройство</span></dt>
+          <dt><span class="en">How the vault password is used</span><span class="ru">Как используется пароль хранилища</span></dt>
           <dd><span class="en">It goes through Argon2id with 64 MiB of memory. The server receives a key derived from it, never the password itself.</span><span class="ru">Он проходит через Argon2id с 64 МиБ памяти. Сервер получает только выведенный из него ключ, а не сам пароль.</span></dd>
         </div>
         <div>
           <dt><span class="en">Each item is sealed on its own</span><span class="ru">Каждая запись шифруется отдельно</span></dt>
-          <dd><span class="en">AES-256-GCM with your vault key, bound to the item's id, so records can't be swapped for one another.</span><span class="ru">AES-256-GCM ключом хранилища с привязкой к id записи, поэтому записи нельзя подменить друг другом.</span></dd>
+          <dd><span class="en">AES-256-GCM with your vault key, bound to the item's id, to link the encrypted data to its record.</span><span class="ru">AES-256-GCM ключом хранилища с привязкой к id записи, чтобы связать шифротекст с его записью.</span></dd>
         </div>
         <div>
           <dt><span class="en">New devices sign in with your approval</span><span class="ru">Новые устройства входят с вашего разрешения</span></dt>
           <dd><span class="en">A server can sign in from a link: your browser encrypts the vault key for that device's one-time X25519 key, and the server only passes it on.</span><span class="ru">Сервер может войти по ссылке: браузер шифрует ключ хранилища для одноразового X25519-ключа этого устройства, а сервер только передаёт его.</span></dd>
         </div>
         <div>
-          <dt><span class="en">Only you can recover it</span><span class="ru">Восстановить можете только вы</span></dt>
+          <dt><span class="en">Save your recovery key</span><span class="ru">Сохраните ключ восстановления</span></dt>
           <dd><span class="en">Steelshell can't reset your vault. The recovery key you write down when you sign up is the way back in.</span><span class="ru">Steelshell не может сбросить хранилище. Вернуться можно по ключу восстановления, который вы записываете при регистрации.</span></dd>
         </div>
       </dl>
@@ -188,9 +199,9 @@
   <section class="block" id="agents">
     <div class="wrap pair">
       <div class="pair-text">
-        <h2><span class="en">Let an AI agent fix a server without handing it the password</span><span class="ru">Агент чинит сервер, а пароль остаётся у вас</span></h2>
-        <p><span class="en">Steelshell runs an MCP server for Claude Code, Codex and Cursor. The agent reads logs, runs commands and edits files on the servers you share, and never sees an address, a password or a key.</span><span class="ru">Steelshell запускает MCP-сервер для Claude Code, Codex и Cursor. Агент читает логи, выполняет команды и правит файлы на серверах, которые вы открыли, и не видит ни адресов, ни паролей, ни ключей.</span></p>
-        <p><span class="en">You decide per server: read only, or commands and file edits too. Passwords and tokens in the output are hidden from the agent, and every call goes into a log that <code>steelshell agent log</code> shows.</span><span class="ru">Для каждого сервера вы решаете сами: только чтение или ещё команды и правка файлов. Пароли и токены в выводе скрываются от агента, а каждый вызов попадает в журнал, его показывает <code>steelshell agent log</code>.</span></p>
+        <h2><span class="en">Choose what your agent can access</span><span class="ru">Выберите, к чему дать доступ агенту</span></h2>
+        <p><span class="en">Steelshell runs an MCP server for Claude Code, Codex and Cursor. The agent reads logs, runs commands and edits files on the servers you share.</span><span class="ru">Steelshell запускает MCP-сервер для Claude Code, Codex и Cursor. Агент читает логи, выполняет команды и правит файлы на серверах, к которым вы открыли доступ.</span></p>
+        <p><span class="en">You decide per server: read only, or commands and file edits too. Review the call history with <code>steelshell agent log</code>.</span><span class="ru">Для каждого сервера вы решаете сами: только чтение или ещё команды и правка файлов. Проверить историю вызовов можно командой <code>steelshell agent log</code>.</span></p>
         <div class="command">
           <div class="command-head"><span><span class="en">In Claude Code</span><span class="ru">В Claude Code</span></span><button type="button" class="copy" data-copy="plugin-command"><span class="en" data-copy-label>Copy</span><span class="ru" data-copy-label>Копировать</span></button></div>
           <pre id="plugin-command">/plugin marketplace add steelshell/claude-plugin
@@ -249,18 +260,18 @@
     <div class="wrap">
       <div class="block-head">
         <h2><span class="en">Download</span><span class="ru">Скачать</span></h2>
-        <p><span class="en">App <span data-app-version>0.4.2</span>, command-line app <span data-cli-version>0.2.2</span>. Older versions and checksums are on <a href="https://github.com/steelshell/releases/releases">GitHub</a>.</span><span class="ru">Приложение <span data-app-version>0.4.2</span>, консольная версия <span data-cli-version>0.2.2</span>. Старые версии и контрольные суммы на <a href="https://github.com/steelshell/releases/releases">GitHub</a>.</span></p>
+        <p><span class="en">App <span data-app-version>0.6.1</span>, command-line app <span data-cli-version>0.6.1</span>. Older versions and checksums are on <a href="https://github.com/steelshell/releases/releases">GitHub</a>.</span><span class="ru">Приложение <span data-app-version>0.6.1</span>, консольная версия <span data-cli-version>0.6.1</span>. Старые версии и контрольные суммы на <a href="https://github.com/steelshell/releases/releases">GitHub</a>.</span></p>
       </div>
       <table class="files">
         <thead>
           <tr><th scope="col"><span class="en">For</span><span class="ru">Для</span></th><th scope="col"><span class="en">File</span><span class="ru">Файл</span></th><th scope="col" class="num"><span class="en">Size</span><span class="ru">Размер</span></th><th scope="col"><span class="visually-hidden"><span class="en">Link</span><span class="ru">Ссылка</span></span></th></tr>
         </thead>
         <tbody>
-          <tr><td>Windows 10, 11</td><td><span class="en">Installer, updates itself</span><span class="ru">Установщик, обновляется сам</span></td><td class="num" data-size="setup">16 MB</td><td><a class="get" data-download="setup" href="https://github.com/steelshell/releases/releases/download/v0.4.2/Steelshell-0.4.2-setup.exe"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
-          <tr><td>Windows 10, 11</td><td><span class="en">Portable zip</span><span class="ru">Портативный zip</span></td><td class="num" data-size="zip">20 MB</td><td><a class="get" data-download="zip" href="https://github.com/steelshell/releases/releases/download/v0.4.2/Steelshell-0.4.2-windows-x64.zip"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
-          <tr><td><span class="en">Android 7 and newer</span><span class="ru">Android 7 и новее</span></td><td>APK</td><td class="num" data-size="apk">81 MB</td><td><a class="get" data-download="apk" href="https://github.com/steelshell/releases/releases/download/v0.4.2/Steelshell-0.4.2-android.apk"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
-          <tr><td>Debian, Ubuntu (amd64)</td><td><span class="en">.deb package</span><span class="ru">Пакет .deb</span></td><td class="num" data-size="deb-amd64">3 MB</td><td><a class="get" data-download="deb-amd64" href="https://github.com/steelshell/releases/releases/download/cli-v0.2.2/steelshell_0.2.2_amd64.deb"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
-          <tr><td>Debian, Ubuntu (arm64)</td><td><span class="en">.deb package</span><span class="ru">Пакет .deb</span></td><td class="num" data-size="deb-arm64">3 MB</td><td><a class="get" data-download="deb-arm64" href="https://github.com/steelshell/releases/releases/download/cli-v0.2.2/steelshell_0.2.2_arm64.deb"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
+          <tr><td>Windows 10, 11</td><td><span class="en">Installer, updates itself</span><span class="ru">Установщик, обновляется сам</span></td><td class="num" data-size="setup">16 MB</td><td><a class="get" data-download="setup" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-setup.exe"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
+          <tr><td>Windows 10, 11</td><td><span class="en">Portable zip</span><span class="ru">Портативный zip</span></td><td class="num" data-size="zip">20 MB</td><td><a class="get" data-download="zip" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-windows-x64.zip"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
+          <tr><td><span class="en">Android 7 and newer</span><span class="ru">Android 7 и новее</span></td><td>APK</td><td class="num" data-size="apk">87 MB</td><td><a class="get" data-download="apk" href="https://github.com/steelshell/releases/releases/download/v0.6.1/Steelshell-0.6.1-android.apk"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
+          <tr><td>Debian, Ubuntu (amd64)</td><td><span class="en">.deb package</span><span class="ru">Пакет .deb</span></td><td class="num" data-size="deb-amd64">3 MB</td><td><a class="get" data-download="deb-amd64" href="https://github.com/steelshell/releases/releases/download/cli-v0.6.1/steelshell_0.6.1_amd64.deb"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
+          <tr><td>Debian, Ubuntu (arm64)</td><td><span class="en">.deb package</span><span class="ru">Пакет .deb</span></td><td class="num" data-size="deb-arm64">3 MB</td><td><a class="get" data-download="deb-arm64" href="https://github.com/steelshell/releases/releases/download/cli-v0.6.1/steelshell_0.6.1_arm64.deb"><span class="en">Download</span><span class="ru">Скачать</span></a></td></tr>
         </tbody>
       </table>
     </div>
